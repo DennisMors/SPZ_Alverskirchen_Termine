@@ -65,6 +65,8 @@ class Settings:
     compare_days: int = 7
     mark_changed_cells: bool = True
     horizon_days: int = 730          # how far ahead repeating events are expanded
+    skip_recurring: bool = True      # leave out repeating events (e.g. the weekly Probe)
+    skip_titles: list = field(default_factory=list)   # also leave out these titles, e.g. ["Probe"]
 
     # --- locations ----------------------------------------------------------
     # (part of) full location text -> name to print; overrides the automatic shortening
@@ -178,6 +180,11 @@ def build_rows(cal, now, cfg: Settings):
     rows = []
     for comp in iter_vevents(cal, now - timedelta(days=1), now + timedelta(days=cfg.horizon_days)):
         if str(comp.get("STATUS", "")).upper() == "CANCELLED":
+            continue
+        if cfg.skip_recurring and str(comp.get("UID")) in recurring_uids:
+            continue
+        title = clean_text(comp.get("SUMMARY"))
+        if title.casefold() in {t.casefold() for t in cfg.skip_titles}:
             continue
 
         dtstart = comp.get("DTSTART").dt
