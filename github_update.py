@@ -30,6 +30,8 @@ CFG = Settings(
     new_events_by="created",      # "created" or "snapshot"
     compare_days=7,
     mark_changed_cells=True,
+    skip_recurring=True,          # leave out repeating events (weekly Probe etc.)
+    skip_titles=[],               # also leave out these titles, e.g. ["Probe"]
     location_aliases={
         # "Schützenhalle": "Alverskirchen",
     },
