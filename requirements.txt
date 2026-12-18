@@ -1,0 +1,7 @@
+requests
+icalendar
+recurring-ical-events
+reportlab
+pypdfium2
+pillow
+tzdata
